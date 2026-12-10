@@ -3,6 +3,13 @@
 
   var STORAGE_KEY = "aidea-lab-lang";
 
+  /* Copyright years: "2026" in 2026, then "2026–2027", "2026–2028"... */
+  var COPYRIGHT_START = 2026;
+  var currentYear = new Date().getFullYear();
+  var COPYRIGHT_YEARS = currentYear > COPYRIGHT_START
+    ? COPYRIGHT_START + "–" + currentYear
+    : String(COPYRIGHT_START);
+
   var translations = {
     ru: {
       "skip.link": "Перейти к содержимому",
@@ -57,7 +64,7 @@
       "footer.overline": "Контакты",
       "footer.heading": "Открыта к сотрудничеству",
       "footer.note": "* Instagram — продукт компании Meta, признанной экстремистской организацией, деятельность которой запрещена на территории РФ.",
-      "footer.copyright": "© 2026 aidea lab. Все права защищены."
+      "footer.copyright": "© {years} aidea lab. Все права защищены."
     },
     en: {
       "skip.link": "Skip to content",
@@ -112,7 +119,7 @@
       "footer.overline": "Contact",
       "footer.heading": "Open to collaboration",
       "footer.note": "* Instagram is a product of Meta, an organization recognised as extremist and banned in the Russian Federation.",
-      "footer.copyright": "© 2026 aidea lab. All rights reserved."
+      "footer.copyright": "© {years} aidea lab. All rights reserved."
     }
   };
 
@@ -135,7 +142,7 @@
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var key = el.getAttribute("data-i18n");
       if (dict[key]) {
-        el.textContent = dict[key];
+        el.textContent = dict[key].replace("{years}", COPYRIGHT_YEARS);
       }
     });
 
@@ -182,6 +189,11 @@
 
   if (savedLang === "en" || savedLang === "ru") {
     applyLanguage(savedLang);
+  } else {
+    /* Default RU markup: only the copyright year needs filling in */
+    document.querySelectorAll('[data-i18n="footer.copyright"]').forEach(function (el) {
+      el.textContent = translations.ru["footer.copyright"].replace("{years}", COPYRIGHT_YEARS);
+    });
   }
 
   /* Portfolio: play preview video on hover/focus, otherwise show poster */
