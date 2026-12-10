@@ -727,6 +727,63 @@ a.tag:hover {
 }
 
 /* ---------------------------------------------------------
+   Clients — тёмная зона, перетекает в CTA-полосу ниже,
+   между ними тонкая линия
+   --------------------------------------------------------- */
+.clients {
+  background-color: var(--color-dark);
+  color: var(--color-dark-text);
+}
+
+.clients__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-block: clamp(2.75rem, 6vw, 4rem) clamp(2.25rem, 5vw, 3rem);
+  border-bottom: 1px solid rgba(245, 242, 238, 0.12);
+}
+
+.clients__overline {
+  color: rgba(245, 242, 238, 0.6);
+  margin-bottom: 1.75rem;
+}
+
+.clients__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem 3.5rem;
+}
+
+.clients__logo {
+  display: block;
+  opacity: 0.85;
+  transition: opacity var(--transition);
+}
+
+.clients__logo:hover,
+.clients__logo:focus-visible {
+  opacity: 1;
+}
+
+.clients__logo img {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+
+@media (min-width: 900px) {
+  .clients__logo img {
+    height: 48px;
+  }
+}
+
+/* ---------------------------------------------------------
    CTA strip
    --------------------------------------------------------- */
 .cta-strip {

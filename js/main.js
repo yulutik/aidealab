@@ -48,6 +48,9 @@
       "beauty.videoOverline": "Видео",
       "beauty.video1Aria": "Открыть видео Beauty",
 
+      "clients.overline": "Клиенты",
+      "clients.spbpromptAria": "Питерский Промпт — spbprompt.ru",
+
       "cta.heading": "Расскажите о своей идее",
       "cta.button": "Обсудить проект",
 
@@ -99,6 +102,9 @@
 
       "beauty.videoOverline": "Video",
       "beauty.video1Aria": "Open Beauty video",
+
+      "clients.overline": "Clients",
+      "clients.spbpromptAria": "Piterskiy Prompt — spbprompt.ru",
 
       "cta.heading": "Tell me about your idea",
       "cta.button": "Let's talk",
